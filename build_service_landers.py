@@ -6,6 +6,30 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 SERVICES = {
+    "hydrafacial": {
+        "name": "Hydrodermabrasion Facial",
+        "eyebrow": "Looking for a Hydrafacial in Queens?",
+        "intro": "Discover Evollon’s signature hydrodermabrasion facial in Forest Hills, Queens. Deep cleansing, gentle exfoliation, impurity extraction, and replenishing hydration come together in one personalized skin-care treatment.",
+        "bullets": [
+            "Deep cleansing to refresh your skin",
+            "Gentle exfoliation and extraction of impurities",
+            "Replenishing hydration for a fresh, luminous appearance",
+            "Personalized care in Forest Hills, Queens",
+        ],
+        "description": "Our signature hydrodermabrasion facial uses the Nuba skin system with German-crafted diamond tips and vacuum suction. Your provider gently exfoliates, cleanses pores, extracts impurities, and replenishes hydration, with a treatment plan tailored to your skin and goals.",
+        "steps": [
+            ("01", "Cleanse and exfoliate", "Deep cleansing and gentle diamond-tip exfoliation refresh the skin’s surface."),
+            ("02", "Extract impurities", "Vacuum-assisted pore cleansing helps lift impurities."),
+            ("03", "Replenish hydration", "Hydration infusion leaves skin feeling refreshed, with a smoother, luminous appearance. Results vary."),
+        ],
+        "faqs": [
+            ("What facial does Evollon offer?", "Evollon offers a signature hydrodermabrasion facial using the Nuba skin system. If you are searching for a Hydrafacial, ask our team about this treatment and the equipment used so you can choose the right option for you."),
+            ("What does the facial include?", "The treatment combines deep cleansing, gentle exfoliation, extraction of impurities, and replenishing hydration. Your provider will explain the steps and tailor the treatment to your skin."),
+            ("What results can I expect?", "The facial is designed to leave skin looking fresh, smooth, hydrated, and naturally luminous. Results vary by person and skin condition."),
+            ("How much does a facial cost?", "Contact Evollon for current pricing and availability. Your provider will confirm the treatment plan and final price before treatment."),
+            ("Where are you located?", "Visit Evollon Med Spa & Wellness at 105-09 Metropolitan Ave, Ste 2, Forest Hills, NY 11375. Call (347) 740-9508 with questions or to discuss an appointment."),
+        ],
+    },
     "filler-dissolving": {
         "name": "Filler Dissolving",
         "eyebrow": "Careful assessment before treatment",
@@ -170,6 +194,7 @@ SERVICES = {
 }
 
 RELATED = {
+    "hydrafacial": [("Explore all med spa services", "../aesthetics-ny/")],
     "filler-dissolving": [("Explore all med spa services", "../aesthetics/"), ("Learn about lip filler", "../lip-filler-consultation/")],
     "wrinkle-relaxers": [("Explore all med spa services", "../aesthetics/"), ("Learn about collagen stimulators", "../collagen-stimulator/")],
     "lip-filler-consultation": [("View the current lip filler offer", "../lip-filler.html"), ("Learn about cheek & jawline filler", "../cheek-jawline-filler/")],
@@ -194,7 +219,7 @@ def render(slug, service):
     related = "".join(f'<a class="button button-outline" href="{href}">{escape(label)}</a>' for label, href in RELATED[slug])
     canonical = f"https://evollon.onlynearyou.com/{slug}/"
     form_name = f"search-{slug}-lead"
-    return f'''<!doctype html>
+    page = f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -293,6 +318,34 @@ def render(slug, service):
   <div class="sticky-cta is-hidden" id="sticky-cta"><a class="sticky-offer" href="#lead-form"><b>Request a {escape(name)} Consultation</b><small>Personalized care in Forest Hills, Queens</small></a></div>
 </body>
 </html>'''
+
+    if slug == "hydrafacial":
+        page = page.replace('<title>Hydrodermabrasion Facial in Forest Hills, Queens | Evollon Med Spa</title>', '<title>Looking for a Hydrafacial in Queens? | Evollon Med Spa</title>')
+        page = page.replace('data-page="service"', 'data-page="hydrafacial"')
+        page = page.replace('class="button button-primary" href="#lead-form"', 'class="button button-primary hero-primary-cta" href="#lead-form"')
+        page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Facial Consultation<span>Complete the short form and an Evollon team member will contact you within one business day.</span></div>')
+        page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
+        page = page.replace('Request my Hydrodermabrasion Facial consultation', 'Request my facial consultation')
+        page = page.replace('<span>48 Google reviews</span>', '<span>Google rating</span>')
+        # Reuse the existing general-care review; a lip-filler review is not facial proof.
+        start = page.index('<article class="review-card">')
+        end = page.index('</article>', start) + len('</article>')
+        page = page[:start] + page[end:]
+        rating = '<a class="hero-rating" href="https://share.google/zSTiITmqhkBdl3S8c" target="_blank" rel="noopener noreferrer"><span aria-label="5 out of 5 stars">★★★★★</span> <strong>5.0 Google rating</strong> · Read our reviews</a>'
+        page = page.replace('    </div></div></section>', f'      {rating}\n    </div></div></section>', 1)
+        video = '<section class="treatment-video" aria-label="Signature hydrodermabrasion facial video"><video controls playsinline preload="none" poster="../assets/evollon-wellness.webp"><source src="../assets/evollon-hydrodermabrasion.mp4" type="video/mp4">Your browser does not support this video.</video></section>'
+        page = page.replace('    <section class="trust-section">', video + '\n    <section class="trust-section">', 1)
+        page = page.replace('  <script src="../site.js" defer></script>', '''  <script src="../site.js" defer></script>
+  <style>
+    body[data-page="hydrafacial"] .form-card { border:2px solid #d9a4aa; border-radius:16px; box-shadow:0 20px 50px #6f454b26; }
+    body[data-page="hydrafacial"] .form-title { display:block; color:var(--rose-dark); font-size:22px; line-height:1.3; }
+    body[data-page="hydrafacial"] .form-title span { display:block; font-size:14px; line-height:1.5; margin-top:10px; color:var(--ink); }
+    body[data-page="hydrafacial"] .hero-rating { display:block; margin:22px auto 0; color:var(--ink); text-decoration:underline; font-size:16px; }
+    body[data-page="hydrafacial"] .service-focus { order:2; }
+    body[data-page="hydrafacial"] .treatment-video { order:3; }
+    body[data-page="hydrafacial"] .review-grid { grid-template-columns:minmax(0,560px); justify-content:center; }
+  </style>''')
+    return page
 
 
 for slug, service in SERVICES.items():
