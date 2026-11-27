@@ -2,6 +2,7 @@
 
 from html import escape
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).parent
 
@@ -335,17 +336,46 @@ def render(slug, service):
         page = page.replace('    </div></div></section>', f'      {rating}\n    </div></div></section>', 1)
         video = '<section class="treatment-video" aria-label="Signature hydrodermabrasion facial video"><video controls playsinline preload="none" poster="../assets/evollon-wellness.webp"><source src="../assets/evollon-hydrodermabrasion.mp4" type="video/mp4">Your browser does not support this video.</video></section>'
         page = page.replace('    <section class="trust-section">', video + '\n    <section class="trust-section">', 1)
-        page = page.replace('  <script src="../site.js" defer></script>', '''  <script src="../site.js" defer></script>
-  <style>
-    body[data-page="hydrafacial"] .form-card { border:2px solid #d9a4aa; border-radius:16px; box-shadow:0 20px 50px #6f454b26; }
-    body[data-page="hydrafacial"] .form-title { display:block; color:var(--rose-dark); font-size:22px; line-height:1.3; }
-    body[data-page="hydrafacial"] .form-title span { display:block; font-size:14px; line-height:1.5; margin-top:10px; color:var(--ink); }
-    body[data-page="hydrafacial"] .hero-rating { display:block; margin:22px auto 0; color:var(--ink); text-decoration:underline; font-size:16px; }
-    body[data-page="hydrafacial"] .service-focus { order:2; }
-    body[data-page="hydrafacial"] .treatment-video { order:3; }
-    body[data-page="hydrafacial"] .review-grid { grid-template-columns:minmax(0,560px); justify-content:center; }
-  </style>''')
+        page = style_hydrafacial(page)
     return page
+
+
+def style_hydrafacial(page):
+    """Share the aesthetics-NY design while keeping the facial's content and form."""
+    reference = (ROOT / "aesthetics-ny/index.html").read_text(encoding="utf-8")
+    style = re.search(r"  <style>.*?</style>", reference, re.S).group()
+    # The facial form has consent text; keep the smaller supporting text legible.
+    style = style.replace("  </style>", '''
+    body.ads-aesthetics .form-title span { display:block; font-size:14px; line-height:1.5; margin-top:10px; }
+    body.ads-aesthetics .treatment-video { order:3; }
+    body.ads-aesthetics[data-treatment="aesthetics"] .service-focus { order:4; }
+    body.ads-aesthetics .form-card .consent-option { font-size:14px; }
+    body.ads-aesthetics .hero-copy, body.ads-aesthetics .hero-form-wrap { min-width:0; }
+    body.ads-aesthetics .aesthetics-hero h1 { overflow-wrap:anywhere; }
+  </style>''')
+    page = page.replace('  <script src="../site.js" defer></script>', style + '\n  <script src="../site.js" defer></script>')
+    page = page.replace('<body data-treatment="aesthetics" data-page="hydrafacial">', '<body id="top" data-treatment="aesthetics" data-page="hydrafacial" class="ads-aesthetics">')
+    page = re.sub(r'  <header class="site-header wrap">.*?</header>\n', '', page, count=1, flags=re.S)
+    announcement = re.search(r'  <div class="announcement">.*?</div>', reference).group()
+    page = re.sub(r'  <div class="announcement">.*?</div>', lambda _: announcement.replace('Med Spa Consultations', 'Facial Consultations'), page, count=1)
+    form = re.search(r'<form class="form-card".*?</form>', page, re.S).group()
+    rating = re.search(r'<a class="form-rating".*?</a>', reference, re.S).group()
+    page = re.sub(r'    <section class="consult-section".*?</section>\n', '', page, count=1, flags=re.S)
+    page = re.sub(r'      <a class="hero-rating".*?</a>\n', '', page, count=1)
+    page = page.replace('    </div></div></section>', f'    </div><div class="hero-form-wrap">{form}{rating}</div></div></section>', 1)
+    # Follow the reference hero's phone-first action; the form is alongside it.
+    page = re.sub(r'        <a class="button button-primary hero-primary-cta".*?</a>\n', '', page, count=1)
+    trust = re.search(r'    <section class="trust-section">.*?</section>', reference, re.S).group()
+    cards = re.findall(r'<article class="review-card">.*?</article>', trust, re.S)
+    facial_cards = [card for card in cards if any(name in card for name in ('Mariya Siyanova', 'Sarah Pink', 'lauren eighmey'))][:3]
+    wall_start = trust.index('<div class="review-wall"')
+    trust = trust[:wall_start] + '<div class="review-wall" aria-label="Customer reviews"><div class="review-featured">' + ''.join(facial_cards) + '</div></div>\n      </div>\n    </section>'
+    page = re.sub(r'    <section class="trust-section">.*?</section>', lambda _: trust, page, count=1, flags=re.S)
+    floating = reference[reference.index('  <a class="floating-consult"'):reference.index('</body>')]
+    # The facial has no broad-services CTA to bind.
+    floating = floating.replace("document.querySelector('.services-consult').addEventListener", "document.querySelector('.services-consult')?.addEventListener")
+    page = re.sub(r'  <div class="sticky-cta.*?</div>\n', '', page, count=1)
+    return page.replace('</body>', floating + '</body>')
 
 
 for slug, service in SERVICES.items():
