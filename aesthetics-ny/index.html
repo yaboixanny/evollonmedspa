@@ -74,7 +74,7 @@
     body.ads-aesthetics .review-column:nth-child(2) .review-track { animation-direction: reverse; animation-duration: 80s; }
     body.ads-aesthetics .review-wall:hover .review-track, body.ads-aesthetics .review-wall:focus-within .review-track { animation-play-state: paused; }
     body.ads-aesthetics .review-card { padding: 21px; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px #4b2b2710; }
-    body.ads-aesthetics .review-card p { margin-bottom: 0; white-space: pre-line; }
+    body.ads-aesthetics .review-card p { margin-bottom: 0; white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; overflow-wrap: anywhere; }
     body.ads-aesthetics .review-card strong a { color: inherit; text-decoration: none; }
     body.ads-aesthetics .review-card strong a:hover, body.ads-aesthetics .review-card strong a:focus-visible { text-decoration: underline; }
     @keyframes reviews-scroll { to { transform: translateY(calc(-50% - 7px)); } }
@@ -92,10 +92,10 @@
       body.ads-aesthetics .review-duplicate { display: none; }
     }
     body.ads-aesthetics .review-wall { display: block; grid-column: 1 / -1; height: auto; overflow: visible; mask-image: none; }
-    .review-featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .review-featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
     .review-carousel { overflow: hidden; margin-top: 20px; }
     .review-carousel-track { display: flex; width: max-content; animation: review-slide 110s linear infinite; }
-    .review-carousel-group { display: flex; gap: 14px; padding-right: 14px; }
+    .review-carousel-group { display: flex; gap: 14px; padding-right: 14px; align-items: flex-start; }
     .review-carousel .review-card { width: min(330px, 78vw); flex: 0 0 auto; }
     .review-carousel:hover .review-carousel-track, .review-carousel:focus-within .review-carousel-track { animation-play-state: paused; }
     @keyframes review-slide { to { transform: translateX(-50%); } }
