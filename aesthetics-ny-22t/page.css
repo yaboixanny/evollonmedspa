@@ -86,3 +86,7 @@ dialog::backdrop { background: #232c249e; }
   .review-grid .featured-review { grid-row: auto; margin-bottom: 12px; }
   footer .masthead { flex-wrap: wrap; }
 }
+.location-photos{padding:40px 20px;background:#fff}
+.location-photos-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.location-photos-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:12px}
+@media(max-width:700px){.location-photos{padding:28px 16px}.location-photos-grid{grid-template-columns:1fr;max-width:480px;gap:12px}}

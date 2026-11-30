@@ -1,4 +1,33 @@
 (() => {
+  const main = document.querySelector('main');
+  if (main) {
+    const assets = new URL('assets/', document.currentScript.src);
+    const photos = [
+      ['evollon-treatment-room', 'Evollon treatment room with the Evollon sign'],
+      ['evollon-certifications', 'Professional certificates displayed at Evollon Med Spa'],
+      ['evollon-facial-equipment', 'Facial equipment and skin care display at Evollon Med Spa'],
+    ];
+    const section = document.createElement('section');
+    section.className = 'location-photos';
+    section.setAttribute('aria-label', 'Inside Evollon Med Spa');
+    const grid = document.createElement('div');
+    grid.className = 'wrap location-photos-grid';
+    photos.forEach(([name, alt]) => {
+      const image = document.createElement('img');
+      image.src = new URL(`${name}-960.webp`, assets).href;
+      image.srcset = `${new URL(`${name}-480.webp`, assets).href} 480w, ${image.src} 960w`;
+      image.sizes = '(max-width: 700px) 80vw, 30vw';
+      image.alt = alt;
+      image.width = 960;
+      image.height = 1280;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      grid.appendChild(image);
+    });
+    section.appendChild(grid);
+    main.insertBefore(section, main.querySelector('.visit-section'));
+  }
+
   const form = document.querySelector('#lead-form');
   const result = document.querySelector('#form-result');
   const dialog = document.querySelector('#thanks-dialog');
