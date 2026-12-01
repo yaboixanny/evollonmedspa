@@ -340,18 +340,15 @@ def render(slug, service):
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
         page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Concierge Consultation<span>Tell us how to reach you and we’ll contact you about availability.</span></div>')
         page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
-        page = style_hydrafacial(page)
+        page = style_hydrafacial(page, full_reviews=True)
         page = page.replace('Facial Consultations in Forest Hills, Queens', 'Concierge Consultations · Home or Office')
         page = page.replace('<em>Concierge Aesthetic Consultation</em> in Forest Hills, Queens', '<em>Aesthetic Consultations</em> at Your Home or Office')
         page = page.replace('Concierge Aesthetic Consultation consultation', 'concierge consultation')
         page = page.replace('Concierge Aesthetic Consultation Consultation', 'Concierge Aesthetic Consultation')
         page = page.replace('ABOUT THE TREATMENT', 'HOW IT WORKS')
         page = page.replace('What Our Customers Say on <em>Google</em>', 'What Evollon Customers Say on <em>Google</em>')
-        page = re.sub(r'    <section class="evollon-gallery".*?</section>\n', '', page, count=1, flags=re.S)
         page = re.sub(r'    <section class="visit-section".*?</section>\n', '', page, count=1, flags=re.S)
         page = page.replace('<body id="top" data-treatment="aesthetics" data-page="hydrafacial"', '<body id="top" data-treatment="aesthetics" data-page="concierge"')
-        # These are general reviews, not claims about concierge appointments.
-        page = re.sub(r'<article class="review-card">(?:(?!</article>).)*lauren eighmey(?:(?!</article>).)*</article>', '', page, count=1, flags=re.S)
     if slug == "hydrafacial":
         page = page.replace('<title>Hydrodermabrasion Facial in Forest Hills, Queens | Evollon Med Spa</title>', '<title>Looking for a Hydrafacial in Queens? | Evollon Med Spa</title>')
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
@@ -372,7 +369,7 @@ def render(slug, service):
     return page
 
 
-def style_hydrafacial(page):
+def style_hydrafacial(page, full_reviews=False):
     """Share the aesthetics-NY design while keeping the facial's content and form."""
     reference = (ROOT / "aesthetics-ny/index.html").read_text(encoding="utf-8")
     style = re.search(r"  <style>.*?</style>", reference, re.S).group()
@@ -398,10 +395,11 @@ def style_hydrafacial(page):
     # Follow the reference hero's phone-first action; the form is alongside it.
     page = re.sub(r'        <a class="button button-primary hero-primary-cta".*?</a>\n', '', page, count=1)
     trust = re.search(r'    <section class="trust-section">.*?</section>', reference, re.S).group()
-    cards = re.findall(r'<article class="review-card">.*?</article>', trust, re.S)
-    facial_cards = [card for card in cards if any(name in card for name in ('Mariya Siyanova', 'Sarah Pink', 'lauren eighmey'))][:3]
-    wall_start = trust.index('<div class="review-wall"')
-    trust = trust[:wall_start] + '<div class="review-wall" aria-label="Customer reviews"><div class="review-featured">' + ''.join(facial_cards) + '</div></div>\n      </div>\n    </section>'
+    if not full_reviews:
+        cards = re.findall(r'<article class="review-card">.*?</article>', trust, re.S)
+        facial_cards = [card for card in cards if any(name in card for name in ('Mariya Siyanova', 'Sarah Pink', 'lauren eighmey'))][:3]
+        wall_start = trust.index('<div class="review-wall"')
+        trust = trust[:wall_start] + '<div class="review-wall" aria-label="Customer reviews"><div class="review-featured">' + ''.join(facial_cards) + '</div></div>\n      </div>\n    </section>'
     page = re.sub(r'    <section class="trust-section">.*?</section>', lambda _: trust, page, count=1, flags=re.S)
     floating = reference[reference.index('  <a class="floating-consult"'):reference.index('</body>')]
     # The facial has no broad-services CTA to bind.
