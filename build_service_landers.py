@@ -7,6 +7,15 @@ import re
 ROOT = Path(__file__).parent
 
 SERVICES = {
+    "concierge": {
+        "name": "Concierge Aesthetic Consultation",
+        "eyebrow": "Personalized consultations at your home or office",
+        "intro": "Busy schedule? Evollon brings personalized aesthetic consultations to your home or office. Discuss your goals, ask questions, and explore options that may be appropriate for you.",
+        "bullets": ["Aesthetic consultations at your home or office", "Time to discuss your individual goals and questions", "Explore options suited to your needs", "Contact us to confirm location and availability"],
+        "description": "A concierge consultation gives you an opportunity to discuss your aesthetic goals and questions at your home or office. Your provider will review your concerns and discuss options that may be appropriate. Contact Evollon to confirm availability, location, pricing, and next steps.",
+        "steps": [("01", "Ask about availability", "Tell us where you would like your consultation and ask about available times."), ("02", "Share your goals", "Discuss what you would like to address and ask any questions you have."), ("03", "Explore your options", "Talk through appropriate options and next steps with your provider.")],
+        "faqs": [("Where can I have my consultation?", "Evollon offers concierge aesthetic consultations at your home or office, subject to availability. Contact the team to confirm whether your location can be accommodated."), ("What happens during a consultation?", "Your provider will discuss your goals, answer questions, and explore options that may be appropriate for you."), ("Is treatment included?", "Contact Evollon to ask what is available at your location, what your consultation includes, and whether any treatment would require a separate appointment."), ("How much does it cost?", "Contact Evollon for current consultation pricing and any travel charges before booking."), ("How do I book?", "Send a request using the form or call (347) 740-9508. The team will discuss availability and help you arrange your consultation.")],
+    },
     "hydrafacial": {
         "name": "Hydrodermabrasion Facial",
         "eyebrow": "Looking for a Hydrafacial in Queens?",
@@ -195,6 +204,7 @@ SERVICES = {
 }
 
 RELATED = {
+    "concierge": [("Explore Evollon med spa services", "../aesthetics-ny/")],
     "hydrafacial": [("Explore all med spa services", "../aesthetics-ny/")],
     "filler-dissolving": [("Explore all med spa services", "../aesthetics/"), ("Learn about lip filler", "../lip-filler-consultation/")],
     "wrinkle-relaxers": [("Explore all med spa services", "../aesthetics/"), ("Learn about collagen stimulators", "../collagen-stimulator/")],
@@ -326,6 +336,22 @@ def render(slug, service):
 </body>
 </html>'''
 
+    if slug == "concierge":
+        page = page.replace('data-page="service"', 'data-page="hydrafacial"')
+        page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Concierge Consultation<span>Tell us how to reach you and we’ll contact you about availability.</span></div>')
+        page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
+        page = style_hydrafacial(page)
+        page = page.replace('Facial Consultations in Forest Hills, Queens', 'Concierge Consultations · Home or Office')
+        page = page.replace('<em>Concierge Aesthetic Consultation</em> in Forest Hills, Queens', '<em>Aesthetic Consultations</em> at Your Home or Office')
+        page = page.replace('Concierge Aesthetic Consultation consultation', 'concierge consultation')
+        page = page.replace('Concierge Aesthetic Consultation Consultation', 'Concierge Aesthetic Consultation')
+        page = page.replace('ABOUT THE TREATMENT', 'HOW IT WORKS')
+        page = page.replace('What Our Customers Say on <em>Google</em>', 'What Evollon Customers Say on <em>Google</em>')
+        page = re.sub(r'    <section class="evollon-gallery".*?</section>\n', '', page, count=1, flags=re.S)
+        page = re.sub(r'    <section class="visit-section".*?</section>\n', '', page, count=1, flags=re.S)
+        page = page.replace('<body id="top" data-treatment="aesthetics" data-page="hydrafacial"', '<body id="top" data-treatment="aesthetics" data-page="concierge"')
+        # These are general reviews, not claims about concierge appointments.
+        page = re.sub(r'<article class="review-card">(?:(?!</article>).)*lauren eighmey(?:(?!</article>).)*</article>', '', page, count=1, flags=re.S)
     if slug == "hydrafacial":
         page = page.replace('<title>Hydrodermabrasion Facial in Forest Hills, Queens | Evollon Med Spa</title>', '<title>Looking for a Hydrafacial in Queens? | Evollon Med Spa</title>')
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')

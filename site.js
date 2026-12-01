@@ -1,6 +1,6 @@
 (() => {
   const main = document.querySelector('main');
-  if (main) {
+  if (main && document.body.dataset.page !== 'concierge') {
     const assets = new URL('assets/', document.currentScript.src);
     const photos = [
       ['evollon-treatment-room', 'Evollon treatment room with the Evollon sign'],
