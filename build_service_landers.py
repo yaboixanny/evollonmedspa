@@ -349,6 +349,13 @@ def render(slug, service):
         page = page.replace('What Our Customers Say on <em>Google</em>', 'What Evollon Customers Say on <em>Google</em>')
         page = re.sub(r'    <section class="visit-section".*?</section>\n', '', page, count=1, flags=re.S)
         page = page.replace('<body id="top" data-treatment="aesthetics" data-page="hydrafacial"', '<body id="top" data-treatment="aesthetics" data-page="concierge"')
+    if slug == "lip-filler-consultation":
+        page = page.replace('data-page="service"', 'data-page="hydrafacial"')
+        page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Lip Filler Consultation<span>Complete the short form and an Evollon team member will contact you within one business day.</span></div>')
+        page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
+        page = style_hydrafacial(page, full_reviews=True)
+        page = page.replace('Facial Consultations in Forest Hills, Queens', 'Lip Filler Consultations in Forest Hills, Queens')
+        page = page.replace('<body id="top" data-treatment="aesthetics" data-page="hydrafacial"', '<body id="top" data-treatment="aesthetics" data-page="lip-filler-consultation"')
     if slug == "hydrafacial":
         page = page.replace('<title>Hydrodermabrasion Facial in Forest Hills, Queens | Evollon Med Spa</title>', '<title>Looking for a Hydrafacial in Queens? | Evollon Med Spa</title>')
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
