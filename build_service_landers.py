@@ -363,8 +363,57 @@ def render(slug, service):
             f'''<article class="lip-result-card" aria-label="Before and after example {number}"><div class="lip-result-pair"><figure><img src="../assets/lip-results-{number}-before.webp" alt="Before lip filler, example {number}" width="533" height="200" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../assets/lip-results-{number}-after.webp" alt="After lip filler, example {number}" width="533" height="200" loading="lazy" decoding="async"><figcaption>After</figcaption></figure></div></article>'''
             for number in range(1, 6)
         )
-        results = f'''<section class="lip-results" aria-labelledby="lip-results-title"><div class="wrap"><div class="section-heading"><div class="eyebrow">REAL RESULTS</div><h2 id="lip-results-title">Lip filler <em>before &amp; after</em></h2><p>Explore before-and-after examples. Results vary for each person.</p></div><div class="lip-results-grid">{cards}</div></div></section>'''
+        results = f'''<section class="lip-results" aria-labelledby="lip-results-title"><div class="wrap"><div class="section-heading"><div class="eyebrow">REAL RESULTS</div><h2 id="lip-results-title">Lip filler <em>before &amp; after</em></h2></div><div class="lip-results-grid">{cards}</div></div></section>'''
         page = page.replace('    <section class="trust-section">', results + '\n    <section class="trust-section">', 1)
+        faq = f'''<section class="faq-section lip-faq"><div class="wrap lip-faq-grid"><div class="lip-faq-intro"><p class="lip-faq-eyebrow">Got questions? We’ve got you covered.</p><h2>Frequently<br>Asked Questions</h2><p>Discuss your goals and options with the Evollon team.</p><div class="lip-faq-actions"><a class="button button-primary" href="#lead-form">Book my appointment</a><a class="button button-outline" href="#lead-form">Text me</a></div><a class="lip-faq-rating" href="https://share.google/zSTiITmqhkBdl3S8c" target="_blank" rel="noopener noreferrer"><span aria-label="5 out of 5 stars">★★★★★</span> Rated <strong>5.0</strong> on Google · 57+ reviews</a></div><div class="faq-list">{faqs}</div></div></section>'''
+        page = re.sub(r'    <section class="faq-section wrap">.*?</section>', lambda _: faq, page, count=1, flags=re.S)
+        process = '''<section class="content-section service-focus lip-process"><div class="wrap"><div class="section-heading"><div class="eyebrow">HOW IT WORKS</div><h2>Getting started is as easy as <em>1, 2, 3.</em></h2></div><div class="lip-process-grid"><article><div class="lip-process-icon" aria-hidden="true">✎</div><h3>1. Fill in the short form</h3><p>Tell us how to reach you to request a lip filler consultation.</p></article><article><div class="lip-process-icon" aria-hidden="true">☎</div><h3>2. We’ll get in touch</h3><p>An Evollon team member will call or text you, usually within one business day.</p></article><article><div class="lip-process-icon" aria-hidden="true">✦</div><h3>3. Discuss your goals</h3><p>Meet with your provider to explore your options and a personalized plan.</p></article></div></div></section>'''
+        page = re.sub(r'    <section class="content-section service-focus wrap">.*?</section>', lambda _: process, page, count=1, flags=re.S)
+        bottom_cta = '''<section class="lip-final-cta"><img src="../assets/evollon-wellness.webp" alt="Evollon provider attending to a client in a treatment room" width="1100" height="629" loading="lazy" decoding="async"><div class="lip-final-copy"><a class="lip-faq-rating" href="https://share.google/zSTiITmqhkBdl3S8c" target="_blank" rel="noopener noreferrer"><span aria-label="5 out of 5 stars">★★★★★</span> Rated <strong>5.0</strong> on Google · 57+ reviews</a><p class="lip-faq-eyebrow">Ready to take the next step?</p><h2>Request your lip filler consultation</h2><p>Talk with the Evollon team about your goals and explore a treatment plan suited to you.</p><div class="lip-final-actions"><a class="button button-outline" href="#lead-form">Text me</a><a class="button button-primary" href="#lead-form">Book my appointment</a></div></div></section>'''
+        page = page.replace('  </main>', bottom_cta + '\n  </main>', 1)
+        page = page.replace('</head>', '''<style>
+    body.ads-aesthetics[data-page="lip-filler-consultation"] .lip-faq { max-width:none; width:100%; padding:90px 0; background:#faf5f4; }
+    .lip-faq-grid { display:grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap:clamp(36px,7vw,100px); align-items:center; }
+    .lip-faq-intro h2 { margin:14px 0 22px; font-size:clamp(36px,4vw,54px); line-height:1.1; }
+    .lip-faq-intro p { font-size:17px; line-height:1.6; }
+    .lip-faq-eyebrow { color:var(--rose-dark); font-weight:600; }
+    .lip-faq-actions { display:grid; gap:12px; max-width:340px; margin:24px 0; }
+    .lip-faq-actions .button { border-radius:999px; min-height:56px; }
+    .lip-faq-rating { color:var(--ink); font-size:14px; text-decoration:none; }
+    .lip-faq-rating span { color:#e5a000; letter-spacing:2px; }
+    body.ads-aesthetics[data-page="lip-filler-consultation"] .lip-faq .faq-list { max-width:none; width:100%; margin:0; display:grid; gap:14px; }
+    .lip-faq .faq-list details, .lip-faq .faq-list details:first-child { border:1px solid #eee4e5; border-radius:18px; background:#fff; box-shadow:0 10px 28px #4b2b2710; }
+    body.ads-aesthetics[data-page="lip-filler-consultation"] .lip-faq .faq-list summary { padding:23px 24px 23px 52px; font-size:17px; line-height:1.4; }
+    .lip-faq .faq-list summary:after { left:22px; right:auto; top:20px; }
+    .lip-faq .faq-list .answer { padding:0 24px 24px 52px; font-size:15px; }
+    body[data-page="lip-filler-consultation"] #lead-form { scroll-margin-top:24px; }
+    body.ads-aesthetics[data-page="lip-filler-consultation"] .lip-process { max-width:none; width:100%; padding:85px 0; background:#f7f8fa; }
+    .lip-process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:35px; margin-top:48px; text-align:center; }
+    .lip-process-grid article { padding:0 15px; }
+    .lip-process-icon { display:grid; place-items:center; width:120px; height:120px; margin:0 auto 22px; border-radius:50%; color:#fff; background:linear-gradient(145deg,#f08099,#d84768); box-shadow:0 14px 30px #ad667333; font-size:48px; }
+    .lip-process-grid h3 { font-size:20px; margin:0 0 10px; }
+    .lip-process-grid p { color:var(--muted); font-size:16px; line-height:1.6; margin:0; }
+    .lip-final-cta { order:9; display:grid; grid-template-columns:1fr 1fr; background:#faf5f4; }
+    .lip-final-cta img { width:100%; height:100%; min-height:480px; object-fit:cover; }
+    .lip-final-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(35px,6vw,85px); }
+    .lip-final-copy h2 { font-size:clamp(34px,4vw,52px); line-height:1.12; margin:10px 0 18px; }
+    .lip-final-copy p { font-size:17px; line-height:1.65; }
+    .lip-final-copy .lip-faq-eyebrow { margin:24px 0 0; }
+    .lip-final-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .lip-final-actions .button { border-radius:999px; }
+    @media(max-width:700px) {
+      body.ads-aesthetics[data-page="lip-filler-consultation"] .lip-faq { padding:55px 0; }
+      .lip-faq-grid { grid-template-columns:1fr; gap:32px; }
+      .lip-faq-actions { max-width:none; }
+      body[data-page="lip-filler-consultation"] .floating-consult { left:0; right:0; bottom:0; width:100%; border-radius:0; text-align:center; padding:16px 12px calc(16px + env(safe-area-inset-bottom)); }
+      body.ads-aesthetics[data-page="lip-filler-consultation"] .lip-process { padding:55px 0; }
+      .lip-process-grid { grid-template-columns:1fr; gap:32px; margin-top:32px; }
+      .lip-process-icon { width:90px; height:90px; font-size:36px; }
+      .lip-final-cta { grid-template-columns:1fr; }
+      .lip-final-cta img { min-height:0; aspect-ratio:1100/629; }
+      .lip-final-actions { width:100%; flex-direction:column; }
+    }
+  </style></head>''')
     if slug == "hydrafacial":
         page = page.replace('<title>Hydrodermabrasion Facial in Forest Hills, Queens | Evollon Med Spa</title>', '<title>Looking for a Hydrafacial in Queens? | Evollon Med Spa</title>')
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
