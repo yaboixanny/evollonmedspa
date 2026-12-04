@@ -1,4 +1,15 @@
 (() => {
+  // Use the med spa's local calendar month, independent of the visitor's timezone.
+  const dateParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', year: 'numeric', month: 'numeric',
+  }).formatToParts(new Date());
+  const monthIndex = Number(dateParts.find((part) => part.type === 'month').value) - 1;
+  const year = Number(dateParts.find((part) => part.type === 'year').value);
+  const monthName = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long' }).format(new Date(Date.UTC(year, monthIndex, 1)));
+  const monthEnd = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+  document.querySelectorAll('[data-current-month]').forEach((element) => { element.textContent = monthName; });
+  document.querySelectorAll('[data-current-month-end]').forEach((element) => { element.textContent = monthEnd; });
+
   const main = document.querySelector('main');
   if (main) {
     const assets = new URL('assets/', document.currentScript.src);

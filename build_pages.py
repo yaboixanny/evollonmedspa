@@ -6,8 +6,8 @@ from datetime import date
 from calendar import monthrange
 
 ROOT = Path(__file__).parent
-CURRENT_MONTH = date.today().strftime("%B")
-CURRENT_MONTH_END = monthrange(date.today().year, date.today().month)[1]
+CURRENT_MONTH = "__CURRENT_MONTH__"
+CURRENT_MONTH_END = "__CURRENT_MONTH_END__"
 OFFERS = {
     "botox": {
         "file": "index.html",
@@ -15,7 +15,7 @@ OFFERS = {
         "eyebrow": "A more rested look, still entirely you",
         "headline": "Get <em>25 units of Botox</em> for just <em>$175</em>.",
         "intro": "",
-        "bullets": ["25 units for $175 — normally $300", "Just $7 per unit instead of $12", "Personalized treatment plan included", "Limited November availability"],
+        "bullets": ["25 units for $175 — normally $300", "Just $7 per unit instead of $12", "Personalized treatment plan included", f"Limited {CURRENT_MONTH} availability"],
         "description": "Botox is an injectable treatment that temporarily relaxes certain facial muscles. During your consultation, you can discuss the areas that concern you, your health history, and whether treatment is appropriate for you.",
         "benefits": [
             ("01", "Start with a conversation", "Share the expressions and lines you would like to discuss."),
@@ -246,5 +246,9 @@ def render(key, d):
 for key, offer in OFFERS.items():
     output = ROOT / offer["file"]
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render(key, offer), encoding="utf-8")
+    today = date.today()
+    page = render(key, offer)
+    page = page.replace(CURRENT_MONTH_END, f'<span data-current-month-end>{monthrange(today.year, today.month)[1]}</span>')
+    page = page.replace(CURRENT_MONTH, f'<span data-current-month>{today.strftime("%B")}</span>')
+    output.write_text(page, encoding="utf-8")
     print(f"Wrote {offer['file']}")
