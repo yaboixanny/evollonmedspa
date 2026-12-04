@@ -359,6 +359,12 @@ def render(slug, service):
         page = style_hydrafacial(page, full_reviews=True)
         page = page.replace('Facial Consultations in Forest Hills, Queens', 'Lip Filler Consultations in Forest Hills, Queens')
         page = page.replace('<body id="top" data-treatment="aesthetics" data-page="hydrafacial"', '<body id="top" data-treatment="aesthetics" data-page="lip-filler-consultation"')
+        cards = ''.join(
+            f'''<article class="lip-result-card" aria-label="Before and after example {number}"><div class="lip-result-pair"><figure><img src="../assets/lip-results-{number}-before.webp" alt="Before lip filler, example {number}" width="533" height="200" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../assets/lip-results-{number}-after.webp" alt="After lip filler, example {number}" width="533" height="200" loading="lazy" decoding="async"><figcaption>After</figcaption></figure></div></article>'''
+            for number in range(1, 6)
+        )
+        results = f'''<section class="lip-results" aria-labelledby="lip-results-title"><div class="wrap"><div class="section-heading"><div class="eyebrow">REAL RESULTS</div><h2 id="lip-results-title">Lip filler <em>before &amp; after</em></h2><p>Explore before-and-after examples. Results vary for each person.</p></div><div class="lip-results-grid">{cards}</div></div></section>'''
+        page = page.replace('    <section class="trust-section">', results + '\n    <section class="trust-section">', 1)
     if slug == "hydrafacial":
         page = page.replace('<title>Hydrodermabrasion Facial in Forest Hills, Queens | Evollon Med Spa</title>', '<title>Looking for a Hydrafacial in Queens? | Evollon Med Spa</title>')
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
