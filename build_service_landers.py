@@ -305,7 +305,7 @@ def render(slug, service):
         <input type="hidden" name="form-name" value="{form_name}"><input type="hidden" name="treatment" value="{escape(name)} Consultation">
         <div class="form-title">Request a consultation<span>We'll help you take the next step.</span></div>
         <label for="full-name">Full name <span class="required">*</span></label><input id="full-name" name="name" autocomplete="name" required placeholder="Full name">
-        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">
+        <label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="Email">
         <label for="phone">Phone <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Phone">
         <label class="consent-option" for="contact-consent"><input id="contact-consent" name="contact-consent" type="checkbox" value="Agreed" required><span>I agree that Evollon may call or text me at the number provided about this request and appointment scheduling. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase. <span class="required">*</span></span></label>
         <label class="consent-option" for="marketing-consent"><input id="marketing-consent" name="marketing-consent" type="checkbox" value="Agreed"><span>Yes, I would also like to receive occasional promotional texts and emails from Evollon. This is optional, and I can unsubscribe at any time.</span></label>
@@ -339,7 +339,6 @@ def render(slug, service):
     if slug == "concierge":
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
         page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Concierge Consultation<span>Tell us how to reach you and we’ll contact you about availability.</span></div>')
-        page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
         page = style_hydrafacial(page, full_reviews=True)
         page = page.replace('Facial Consultations in Forest Hills, Queens', 'Concierge Consultations · Home or Office')
         page = page.replace('<em>Concierge Aesthetic Consultation</em> in Forest Hills, Queens', '<em>Aesthetic Consultations</em> at Your Home or Office')
@@ -352,7 +351,6 @@ def render(slug, service):
     if slug == "lip-filler-consultation":
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
         page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Lip Filler Consultation<span>Complete the short form and an Evollon team member will contact you within one business day.</span></div>')
-        page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
         page = re.sub(r'        <label class="consent-option".*?</label>\n', '', page)
         page = page.replace('Evollon uses your information to respond to this request. Read the ', 'Read the ')
         page = page.replace('<p class="form-fine">Read the ', '<p class="form-fine">We’ll call or text you about your request. Read the ')
@@ -419,7 +417,6 @@ def render(slug, service):
         page = page.replace('data-page="service"', 'data-page="hydrafacial"')
         page = page.replace('class="button button-primary" href="#lead-form"', 'class="button button-primary hero-primary-cta" href="#lead-form"')
         page = page.replace('<div class="form-title">Request a consultation<span>We\'ll help you take the next step.</span></div>', '<div class="form-title">Request Your Facial Consultation<span>Complete the short form and an Evollon team member will contact you within one business day.</span></div>')
-        page = page.replace('        <label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email">\n', '')
         page = page.replace('Request my Hydrodermabrasion Facial consultation', 'Request my facial consultation')
         page = page.replace('<span>48 Google reviews</span>', '<span>Google rating</span>')
         # Reuse the existing general-care review; a lip-filler review is not facial proof.

@@ -106,7 +106,7 @@ def render(key, d):
         "lip-filler": "Claim Your Half-Syringe Offer",
         "hydrodermabrasion": "Request the $99 Hydrodermabrasion Offer",
     }[key]
-    email_field = ""
+    email_field = '<label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="Email">'
     bullets = "\n".join(f"<li>{escape(x)}</li>" for x in d["bullets"])
     benefits = "\n".join(f'<article class="step"><span>{n}</span><h3>{escape(h)}</h3><p>{escape(p)}</p></article>' for n, h, p in d["benefits"])
     faqs = "\n".join(f'<details><summary>{escape(q)}</summary><div class="answer">{escape(a)}</div></details>' for q, a in d["faq"])
