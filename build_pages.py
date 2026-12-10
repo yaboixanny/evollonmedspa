@@ -13,9 +13,9 @@ OFFERS = {
         "file": "index.html",
         "name": "Botox",
         "eyebrow": "A more rested look, still entirely you",
-        "headline": "Get <em>25 units of Botox</em> for just <em>$175</em>.",
+        "headline": "Get <em>25 units of Botox</em> for just <em>$189</em>.",
         "intro": "",
-        "bullets": ["25 units for $175 — normally $300", "Just $7 per unit instead of $12", "Personalized treatment plan included", f"Limited {CURRENT_MONTH} availability"],
+        "bullets": ["25 units for $189 — normally $300", "Just $7.56 per unit instead of $12", "Personalized treatment plan included", f"Limited {CURRENT_MONTH} availability"],
         "description": "Botox is an injectable treatment that temporarily relaxes certain facial muscles. During your consultation, you can discuss the areas that concern you, your health history, and whether treatment is appropriate for you.",
         "benefits": [
             ("01", "Start with a conversation", "Share the expressions and lines you would like to discuss."),
@@ -26,15 +26,15 @@ OFFERS = {
             ("What can Botox help with?", "Botox can help soften some facial lines and wrinkles for a limited time. At your visit, your provider will talk with you about the areas you want to treat."),
             ("Will I still look like myself?", "That is up to you and your provider. Tell them how much movement you want to keep. Your results may be different from someone else’s."),
             ("What should I expect after treatment?", "You may have redness, swelling, or bruising where you were treated. Botox also has important risks. Your provider will review the expected aftercare and risks with you before treatment."),
-            ("How much does it cost?", "The regular price for 25 units is $300 at $12 per unit. This month’s promotional price is $175, or $7 per unit—a $125 savings. Ask your provider about the cost of any additional units before treatment."),
+            ("How much does it cost?", "The regular price for 25 units is $300 at $12 per unit. This month’s promotional price is $189, or $7.56 per unit—a $111 savings. Ask your provider about the cost of any additional units before treatment."),
         ],
     },
     "lip-filler": {
         "file": "lip-filler.html",
         "name": "Lip Filler",
         "eyebrow": "Shape and definition, on your terms",
-        "headline": "Get a <em>Half Syringe of Lip Filler</em> for Just <em>$249</em> This Month!",
-        "intro": "Normally $498. This month, get a half syringe of lip filler for $249—that’s 50% off. We focus on natural shape and definition for a refined, balanced look.",
+        "headline": "Get a <em>Half Syringe of Lip Filler</em> for Just <em>$289</em> This Month!",
+        "intro": "Normally $498. This month, get a half syringe of lip filler for $289—that’s a $209 saving. We focus on natural shape and definition for a refined, balanced look.",
         "bullets": ["Personalized consultation and treatment plan", "Natural shape and definition—refined, never exaggerated", "Professional injectors and careful technique", f"New clients only · Offer ends {CURRENT_MONTH} {CURRENT_MONTH_END}"],
         "description": "Lip filler is an injectable treatment used to add fullness or definition to the lips. Your consultation is the time to talk through the look you want, the product your provider recommends, and the benefits and risks.",
         "benefits": [
@@ -46,7 +46,7 @@ OFFERS = {
             ("What does lip filler do?", "Lip filler can add shape or fullness to your lips. Your provider can explain which option may fit your goals."),
             ("Can the result look natural?", "Yes. You can ask for a soft, natural look. Talk with your provider about the shape and amount of fullness you want."),
             ("What should I expect afterward?", "Your lips may feel tender, swollen, or bruised after treatment. These effects often improve in a few days or weeks. There are also rare but serious risks. Your provider will explain them before treatment."),
-            ("How much does it cost?", "A half syringe of lip filler is $249 this month, down from the regular price of $498. That’s a 50% saving. Ask your provider whether a half syringe is appropriate for your treatment goals."),
+            ("How much does it cost?", "A half syringe of lip filler is $289 this month, down from the regular price of $498. That’s a $209 saving. Ask your provider whether a half syringe is appropriate for your treatment goals."),
         ],
     },
     "hydrodermabrasion": {
@@ -82,8 +82,8 @@ def render(key, d):
     asset_prefix = "../" if "/" in d["file"] else ""
     canonical_link = '  <link rel="canonical" href="https://evollon.onlynearyou.com/hydrodermabrasion/">\n' if key == "hydrodermabrasion" else ""
     announcement = {
-        "botox": "Botox Special: 25 Units for $175 · Save $125",
-        "lip-filler": "Lip Filler Special: Half Syringe for $249 · 50% Off",
+        "botox": "Botox Special: 25 Units for $189 · Save $111",
+        "lip-filler": "Lip Filler Special: Half Syringe for $289 · Save $209",
         "hydrodermabrasion": f"{CURRENT_MONTH} Special: Hydrodermabrasion From $99 + Complimentary Red Light Therapy",
     }[key]
     form_name = {
@@ -92,13 +92,13 @@ def render(key, d):
         "hydrodermabrasion": "hydrodermabrasion-lead",
     }[key]
     offer_value = {
-        "botox": "25 units for $175 (normally $300; save $125)",
-        "lip-filler": "Half syringe for $249 (normally $498; 50% off)",
+        "botox": "25 units for $189 (normally $300; save $111)",
+        "lip-filler": "Half syringe for $289 (normally $498; save $209)",
         "hydrodermabrasion": "Starting at $99 with complimentary red light therapy",
     }[key]
     submit_text = {
-        "botox": "Claim 25 units for $175",
-        "lip-filler": "Claim half syringe for $249",
+        "botox": "Claim 25 units for $189",
+        "lip-filler": "Claim half syringe for $289",
         "hydrodermabrasion": "Request the $99 hydrodermabrasion offer",
     }[key]
     form_heading = {
@@ -116,16 +116,16 @@ def render(key, d):
         "hydrodermabrasion": f'''<section class="treatment-video" aria-label="Hydrodermabrasion treatment video"><video controls playsinline preload="none" poster="{asset_prefix}assets/evollon-wellness.webp"><source src="{asset_prefix}assets/evollon-hydrodermabrasion.mp4" type="video/mp4">Your browser does not support this video.</video></section>''',
     }[key]
     price_highlight = {
-        "botox": f'''          <div class="offer-price" aria-label="Botox promotional pricing"><span class="offer-price-was"><small>Normally</small><s>$300</s></span><span class="offer-price-now"><small>{CURRENT_MONTH} special</small><strong>$175</strong></span><span class="offer-price-save">Save $125 · 25 units at $7 each</span></div>
+        "botox": f'''          <div class="offer-price" aria-label="Botox promotional pricing"><span class="offer-price-was"><small>Normally</small><s>$300</s></span><span class="offer-price-now"><small>{CURRENT_MONTH} special</small><strong>$189</strong></span><span class="offer-price-save">Save $111 · 25 units at $7.56 each</span></div>
 ''',
-        "lip-filler": f'''          <div class="offer-price" aria-label="Lip filler promotional pricing"><span class="offer-price-was"><small>Normally</small><s>$498</s></span><span class="offer-price-now"><small>{CURRENT_MONTH} special</small><strong>$249</strong></span><span class="offer-price-save">Save 50% · Half syringe</span></div>
+        "lip-filler": f'''          <div class="offer-price" aria-label="Lip filler promotional pricing"><span class="offer-price-was"><small>Normally</small><s>$498</s></span><span class="offer-price-now"><small>{CURRENT_MONTH} special</small><strong>$289</strong></span><span class="offer-price-save">Save $209 · Half syringe</span></div>
 ''',
         "hydrodermabrasion": f'''          <div class="offer-price" aria-label="Hydrodermabrasion promotional pricing"><span class="offer-price-now"><small>{CURRENT_MONTH} special · Starting at</small><strong>$99</strong></span><span class="offer-price-save">Complimentary red light therapy included</span></div>
 ''',
     }[key]
     hero_cta = {
-        "botox": "Claim 25 Units for $175",
-        "lip-filler": "Claim Half Syringe for $249",
+        "botox": "Claim 25 Units for $189",
+        "lip-filler": "Claim Half Syringe for $289",
         "hydrodermabrasion": "Request the $99 Hydrodermabrasion Offer",
     }[key]
     hero_phone = '            <a class="text-link" href="tel:+13477409508">Call (347) 740-9508</a>\n' if key == "botox" else ""
@@ -150,8 +150,8 @@ def render(key, d):
     related_section = '''    <section class="other-treatment wrap"><div><div class="eyebrow">EXPLORE MORE AT EVOLLON</div><h2>Looking for another way to refresh your look?</h2></div><a class="button button-outline" href="../aesthetics/">Explore all med spa services</a></section>
 ''' if key == "hydrodermabrasion" else ""
     sticky_offer = {
-        "botox": f'<a class="sticky-offer" href="#lead-form"><b>25 Units · $175 — Claim Offer</b><small>Save $125 this {CURRENT_MONTH}</small></a>',
-        "lip-filler": f'<a class="sticky-offer" href="#lead-form"><b>Half Syringe · $249 — Claim Offer</b><small>Normally $498 · Save 50%</small></a>',
+        "botox": f'<a class="sticky-offer" href="#lead-form"><b>25 Units · $189 — Claim Offer</b><small>Save $111 this {CURRENT_MONTH}</small></a>',
+        "lip-filler": f'<a class="sticky-offer" href="#lead-form"><b>Half Syringe · $289 — Claim Offer</b><small>Normally $498 · Save $209</small></a>',
         "hydrodermabrasion": f'<a class="sticky-offer" href="#lead-form"><b>From $99 + Red Light — Request Offer</b><small>{CURRENT_MONTH} special</small></a>',
     }[key]
     default_review_cards = '''<article class="review-card"><div class="review-head"><span class="review-avatar blue">M</span><div><strong>Moon</strong><small>4 reviews · 1 photo</small></div></div><div class="review-meta"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span>a week ago</span><b>New</b></div><p>“Nadia did a phenomenal job with my lips. I didn’t feel pain, she has the most gentle hands, and she took her time to explain everything. She is so sweet and welcoming.”</p></article><article class="review-card"><div class="review-head"><span class="review-avatar green">J</span><div><strong>Jose Caba</strong><small>3 reviews</small></div></div><div class="review-meta"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span>3 weeks ago</span><b>New</b></div><p>“Beautiful experience for my mother on her birthday for Botox treatment. Nadia was amazing, and my mom left very happy. Highly recommended!”</p></article><article class="review-card"><div class="review-head"><span class="review-avatar blue">S</span><div><strong>Stella Mullayev</strong><small>10 reviews</small></div></div><div class="review-meta"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span>2 months ago</span></div><p>“Nadia was wonderful. She made me feel comfortable from the start, answered all of my questions, and explained everything thoroughly. Her professionalism and genuine care really stood out.”</p></article>'''

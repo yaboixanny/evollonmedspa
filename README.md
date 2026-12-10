@@ -18,7 +18,7 @@ Edit the relevant treatment in `OFFERS` inside `build_pages.py`, including the p
 python3 build_pages.py
 ```
 
-The Botox page currently shows 25 units for $175 (normally $300 at $12 per unit), a $125 saving. The Lip Filler page shows a half syringe for $249 (normally $498), a 50% saving. The Hydrodermabrasion page starts at $99 and includes complimentary red light therapy for the current offer month.
+The Botox page currently shows 25 units for $189 (normally $300 at $12 per unit), a $111 saving. The Lip Filler page shows a half syringe for $289 (normally $498), a $209 saving. The Hydrodermabrasion page starts at $99 and includes complimentary red light therapy for the current offer month.
 
 ## Update service landing pages
 
